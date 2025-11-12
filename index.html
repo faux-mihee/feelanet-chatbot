@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>필라넷 AI 챗봇</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- 상단 헤더 -->
+        <div class="chat-header">
+            <div class="chat-header-content">
+                <div class="chat-header-icon"></div>
+                <h1>Let's Chat</h1>
+            </div>
+        </div>
+
+        <!-- 채팅 영역 -->
+        <div class="chat-scroll-area" id="chatScrollArea">
+            <div class="chat-content">
+                <!-- 뒤로가기 버튼과 날짜/제목 -->
+                <div class="chat-header-section">
+                    <div class="back-button-section">
+                        <button class="back-button" id="backButton">
+                            <img src="https://www.figma.com/api/mcp/asset/661b21f1-fc1f-4750-a163-68f209dd9a27" alt="back" class="back-icon">
+                        </button>
+                        <div class="chat-info">
+                            <div class="chat-date" id="chatDate">2025.11.06</div>
+                            <div class="chat-title">무엇을 도와드릴까요?</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI 메시지 영역 -->
+                <div class="ai-message-section">
+                    <!-- AI 프로필 -->
+                    <div class="ai-profile">
+                        <div class="ai-avatar">
+                            <img src="https://www.figma.com/api/mcp/asset/9828bc41-0cb3-4536-8d48-e5a902d8b67c" alt="필라넷 AI" class="ai-avatar-img">
+                        </div>
+                        <div class="ai-info">
+                            <div class="ai-name">필라넷</div>
+                            <div class="ai-time">1:35 PM</div>
+                        </div>
+                    </div>
+
+                    <!-- AI 메시지 -->
+                    <div class="ai-message">
+                        <div class="message-content">
+                            안녕하세요, 필라넷입니다.<br>
+                            궁금한 내용을 선택해 주세요
+                        </div>
+                    </div>
+
+                    <!-- 선택 버튼들 -->
+                    <div class="option-buttons">
+                        <button class="option-button" id="businessInquiry">사업문의</button>
+                        <button class="option-button" id="recruitment">인재채용</button>
+                        <button class="option-button" id="newsletter">뉴스레터 구독 신청</button>
+                    </div>
+                </div>
+
+                <!-- 사용자 메시지 영역 (숨김 상태로 시작) -->
+                <div class="user-message-section hidden" id="userMessageSection">
+                    <div class="user-message">
+                        <div class="user-time">5:30 PM</div>
+                        <div class="user-bubble">
+                            <span id="userSelectedText">사업문의</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 사업문의 정보 (숨김 상태로 시작) -->
+                <div class="business-info hidden" id="businessInfo">
+                    <div class="ai-message-section">
+                        <!-- AI 프로필 -->
+                        <div class="ai-profile">
+                            <div class="ai-avatar">
+                                <img src="https://www.figma.com/api/mcp/asset/9828bc41-0cb3-4536-8d48-e5a902d8b67c" alt="필라넷 AI" class="ai-avatar-img">
+                            </div>
+                            <div class="ai-info">
+                                <div class="ai-name">필라넷</div>
+                                <div class="ai-time">1:37 PM</div>
+                            </div>
+                        </div>
+
+                        <!-- AI 메시지 -->
+                        <div class="ai-message">
+                            <div class="message-content" id="businessMessageContent">
+                                사업문의에 대해 궁금한 사항을 문의해 주세요.<br>
+                                빠른 시일 내에 답변드리겠습니다.
+                            </div>
+                        </div>
+
+                        <!-- business-sub 항목들 -->
+                        <div class="business-sub-items" id="businessSubItems">
+                            <!-- 동적으로 생성될 항목들 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 사업문의 폼 (숨김 상태로 시작) -->
+                <div class="business-form hidden" id="businessForm">
+                    <div class="form-content">
+                        <div class="form-title">사업문의</div>
+                        <div class="form-fields">
+                            <div class="input-group">
+                                <input type="text" id="userName" class="form-input" placeholder="이름을 입력해주세요">
+                            </div>
+                            <div class="input-group">
+                                <input type="email" id="userEmail" class="form-input" placeholder="이메일을 입력해주세요">
+                            </div>
+                            <div class="input-group">
+                                <textarea id="userMessage" class="form-textarea" placeholder="문의 내용을 입력해주세요"></textarea>
+                            </div>
+                            <div class="checkbox-section">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="privacyConsent" class="form-checkbox">
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-text">
+                                        <span class="privacy-link" id="privacyLink">개인정보수집과 마케팅 활용 및 광고수신</span>에 동의합니다.
+                                    </span>
+                                </label>
+
+                                <!-- 개인정보 수집 모달 -->
+                                <div class="modal-content privacy-modal" id="privacyModal" style="display: none;">
+                                    <div class="modal-header">
+                                        <h3>개인정보 수집 및 이용 동의</h3>
+                                        <button class="modal-close" id="privacyModalClose">&times;</button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <p><strong>1. 개인정보 수집 목적</strong></p>
+                                        <p>- 사업 문의 및 상담 서비스 제공</p>
+                                        <p>- 문의 사항에 대한 답변 및 후속 조치</p>
+                                        
+                                        <p><strong>2. 수집하는 개인정보 항목</strong></p>
+                                        <p>- 필수 항목: 이름, 이메일</p>
+                                        <p>- 선택 항목: 문의 내용</p>
+                                        
+                                        <p><strong>3. 개인정보 보유 및 이용 기간</strong></p>
+                                        <p>- 수집일로부터 3년간 보관</p>
+                                        <p>- 관련 법령에 따라 보존이 필요한 경우 해당 기간까지 보관</p>
+                                        
+                                        <p><strong>4. 개인정보 거부권</strong></p>
+                                        <p>개인정보 수집에 동의하지 않을 권리가 있으나, 동의하지 않을 경우 서비스 이용이 제한될 수 있습니다.</p>
+                                    </div>
+                                </div>
+
+                                <!-- 마케팅 활용 모달 -->
+                                <div class="modal-content marketing-modal" id="marketingModal" style="display: none;">
+                                    <div class="modal-header">
+                                        <h3>마케팅 활용 및 광고 수신 동의</h3>
+                                        <button class="modal-close" id="marketingModalClose">&times;</button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <p><strong>1. 마케팅 활용 목적</strong></p>
+                                        <p>- 신규 서비스 및 이벤트 정보 제공</p>
+                                        <p>- 맞춤형 서비스 추천</p>
+                                        
+                                        <p><strong>2. 마케팅 정보 수신 방법</strong></p>
+                                        <p>- 이메일, SMS, 앱 푸시 알림</p>
+                                        
+                                        <p><strong>3. 마케팅 정보 수신 거부</strong></p>
+                                        <p>언제든지 마케팅 정보 수신을 거부할 수 있으며, 수신 거부 시에도 서비스 이용에는 제한이 없습니다.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" id="submitInquiry" class="submit-button">문의하기</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 인재채용 정보 (숨김 상태로 시작) -->
+                <div class="recruitment-info hidden" id="recruitmentInfo">
+                    <div class="ai-message-section">
+                        <!-- AI 프로필 -->
+                        <div class="ai-profile">
+                            <div class="ai-avatar">
+                                <img src="https://www.figma.com/api/mcp/asset/9828bc41-0cb3-4536-8d48-e5a902d8b67c" alt="필라넷 AI" class="ai-avatar-img">
+                            </div>
+                            <div class="ai-info">
+                                <div class="ai-name">필라넷</div>
+                                <div class="ai-time">1:37 PM</div>
+                            </div>
+                        </div>
+ <!-- 채용 버튼들 - Figma 디자인 기준 -->
+                        <div class="recruitment-buttons">
+                            
+                            <button class="recruitment-detail-button" id="careerPage">
+                                <span class="button-text">
+                                    <strong>채용공고</strong> 바로가기
+                                </span>
+                                <img src="https://www.figma.com/api/mcp/asset/7c011be6-797f-4991-beb8-eff2bbed8021" alt="arrow" class="button-arrow">
+                            </button>
+                        </div>
+                        <!-- AI 메시지 -->
+                        <div class="ai-message">
+                            <div class="message-content" id="recruitmentMessageContent">
+                                필라넷과 함께 성장할 소중한 인재를 찾습니다.<br>
+                                채용 중인 공고와 인재상을 확인하세요.
+                            </div>
+                        </div>
+
+                       
+
+                        
+                    </div>
+                </div>
+
+                <!-- 뉴스레터 구독 정보 (숨김 상태로 시작) -->
+                <div class="newsletter-info hidden" id="newsletterInfo">
+                    <div class="ai-message-section">
+                        <!-- AI 프로필 -->
+                        <div class="ai-profile">
+                            <div class="ai-avatar">
+                                <img src="https://www.figma.com/api/mcp/asset/9828bc41-0cb3-4536-8d48-e5a902d8b67c" alt="필라넷 AI" class="ai-avatar-img">
+                            </div>
+                            <div class="ai-info">
+                                <div class="ai-name">필라넷</div>
+                                <div class="ai-time">1:37 PM</div>
+                            </div>
+                        </div>
+                        <!-- 뉴스레터 버튼 -->
+                        <div class="option-buttons">
+                            <button class="newsletter-detail-button" id="newsletterPage">
+                                <span class="button-text">
+                                    <strong>뉴스레터</strong>바로가기
+                                </span>
+                                <img src="https://www.figma.com/api/mcp/asset/7c011be6-797f-4991-beb8-eff2bbed8021" alt="arrow" class="button-arrow">
+                            </button>
+                        </div>
+                        <!-- AI 메시지 -->
+                        <div class="ai-message">
+                            <div class="message-content" id="newsletterMessageContent">
+                                필라넷의 최신 소식과 유용한 정보를 이메일로 받아보세요.<br>
+                                매주 새로운 인사이트를 전달드립니다.
+                            </div>
+                        </div>
+
+                        
+                    </div>
+                </div>
+
+                <!-- 뉴스레터 구독 폼 (숨김 상태로 시작) -->
+                <div class="newsletter-form hidden" id="newsletterForm">
+                    <div class="newsletter-form-content">
+                        <div class="newsletter-input-section">
+                            <label class="newsletter-input-label">이메일</label>
+                            <input type="email" id="newsletterEmail" class="newsletter-input" placeholder="이메일을 입력해주세요">
+                        </div>
+                        
+                        <div class="newsletter-checkbox-section">
+                            <label class="newsletter-checkbox-label">
+                                <input type="checkbox" id="newsletterPrivacyConsent" class="newsletter-checkbox">
+                                <span class="newsletter-checkmark">
+                                    <img src="https://www.figma.com/api/mcp/asset/b8b490b1-ec16-4d73-8041-b0debb9faeb7" alt="check" class="check-icon">
+                                </span>
+                                <span class="newsletter-checkbox-text">
+                                    <span class="privacy-link">개인정보 수집</span> 동의
+                                </span>
+                            </label>
+                        </div>
+                        
+                        <div class="newsletter-checkbox-section">
+                            <label class="newsletter-checkbox-label">
+                                <input type="checkbox" id="newsletterMarketingConsent" class="newsletter-checkbox">
+                                <span class="newsletter-checkmark">
+                                    <img src="https://www.figma.com/api/mcp/asset/b8b490b1-ec16-4d73-8041-b0debb9faeb7" alt="check" class="check-icon">
+                                </span>
+                                <span class="newsletter-checkbox-text">
+                                    <span class="privacy-link">마케팅 활용 및 광고 수신</span> 동의 (선택)
+                                </span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" id="submitNewsletter" class="newsletter-submit-btn">
+                            문의하기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Figma 디자인 맞춤 스크롤바 -->
+        <div class="custom-scrollbar" id="customScrollbar"></div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

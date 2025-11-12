@@ -1,0 +1,1543 @@
+/* 폰트 import */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css');
+
+/* CSS 변수 정의 */
+:root {
+    --white: #FFFFFF;
+    --black: #222222;
+    --gray-1: #6B6B6B;
+    --gray-2: #898989;
+    --gray-3: #999999;
+    --gray-4: #CCCCCC;
+    --gray-5: #E7E7E7;
+    --gray-6: #F7F7F7;
+    --navy-txt: #333F54;
+    --ci-point: #C01054;
+    --bg-color: #F8FAFC;
+    --border-radius-sm: 8px;
+    --border-radius-md: 12px;
+    --border-radius-lg: 16px;
+    --border-radius-full: 100px;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+
+/* 기본 리셋 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--navy-txt);
+    line-height: 1.6;
+    overflow: hidden;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* 채팅 컨테이너 */
+.chat-container {
+    height: 704px;
+    display: flex;
+    flex-direction: column;
+    max-width: 432px;
+    margin: 0 auto;
+    background-color: var(--white);
+    position: relative;
+    border: 1px solid var(--ci-point);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+/* 채팅 헤더 */
+.chat-header {
+    padding: 12px 24px;
+    background-color: var(--ci-point);
+    border: none;
+    flex-shrink: 0;
+    position: relative;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 54px;
+}
+
+.chat-header-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chat-header-icon {
+    width: 21px;
+    height: 20px;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM7.5 13c-.83 0-1.5-.67-1.5-1.5S6.67 10 7.5 10s1.5.67 1.5 1.5S8.33 13 7.5 13zm5 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4.5 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>') no-repeat center;
+    background-size: contain;
+}
+
+.chat-header-content h1 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--white);
+    margin: 0;
+    font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* 채팅 스크롤 영역 */
+.chat-scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0;
+    position: relative;
+    scroll-behavior: smooth;
+    height: 644px;
+    width: 418px;
+    margin: 0 auto;
+}
+
+.chat-content {
+    min-height: 100%;
+    padding: 16px 21px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* 채팅 헤더 섹션 */
+.chat-header-section {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding-bottom: 16px;
+    width: 384px;
+}
+
+.back-button-section {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.back-button {
+    width: 48px;
+    height: 48px;
+    border: none;
+    background-color: var(--gray-6);
+    cursor: pointer;
+    padding: 16px;
+    border-radius: 100px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.back-button:hover {
+    background-color: var(--gray-5);
+    transform: translateX(-2px);
+}
+
+.back-icon {
+    width: 20px;
+    height: 16px;
+}
+
+.chat-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 205px;
+}
+
+.chat-date {
+    font-size: 14px;
+    color: var(--gray-2);
+    margin-bottom: 8px;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.chat-title {
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--navy-txt);
+    line-height: 1;
+}
+
+/* AI 메시지 섹션 */
+.ai-message-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    animation: slideInUp 0.4s ease-out;
+    width: 100%;
+}
+
+.ai-profile {
+    position: relative;
+    display: block;
+    height: 51px;
+    margin-bottom: 8px;
+}
+
+.ai-avatar {
+    width: 51px;
+    height: 51px;
+    border-radius: 100px;
+    overflow: hidden;
+    background-color: #FFEEF4;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.ai-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ai-info {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 51px;
+}
+
+.ai-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-1);
+    margin-left: 58px;
+    position: absolute;
+    top: 16px;
+}
+
+.ai-time {
+    font-size: 13px;
+    color: var(--gray-2);
+    font-weight: 400;
+    margin-left: 58px;
+    position: absolute;
+    top: 34px;
+}
+
+/* AI 메시지 */
+.ai-message {
+    margin-left: 0;
+}
+
+.message-content {
+    background-color: var(--gray-6);
+    padding: 10px 16px;
+    border-radius: 20px 20px 20px 4px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--black);
+    max-width: 384px;
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+/* Option Buttons */
+.option-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-left: 0;
+    margin-top: 0;
+    width: 100%;
+}
+
+.option-button {
+    /* 기본 상태 - Figma 디자인 기준 */
+    background-color: var(--white);
+    border: 2px solid #E7E7E7;
+    border-radius: 100px;
+    padding: 10px 16px;
+    font-family: "Pretendard Variable", sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #6B6B6B;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    line-height: 1.5;
+    box-sizing: border-box;
+}
+
+.option-button:hover {
+    /* 마우스 오버 상태 */
+    border-color: var(--ci-point);
+    color: var(--ci-point);
+    background-color: var(--white);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(192, 16, 84, 0.15);
+}
+
+.option-button:active {
+    /* 클릭 상태 */
+    border-color: var(--ci-point);
+    color: var(--ci-point);
+    background-color: var(--white);
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(192, 16, 84, 0.2);
+}
+
+.option-button.active {
+    /* 선택된 상태 - Figma의 선택된 버튼 스타일 */
+    border-color: var(--ci-point);
+    color: var(--ci-point);
+    background-color: var(--white);
+}
+
+/* Recruitment Detail Buttons - Figma Design - 간격 삭제 */
+.recruitment-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+}
+
+.recruitment-detail-button {
+    /* Figma 디자인 기준 - 인프라보안/채용공고 버튼 */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 12px 32px;
+    background-color: #FFF8FA;
+    border: 1px solid var(--ci-point);
+    border-radius: 100px;
+    font-family: "Pretendard Variable", sans-serif;
+    font-size: 15px;
+    color: var(--ci-point);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.recruitment-detail-button:hover {
+    background-color: var(--white);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(192, 16, 84, 0.1);
+}
+
+.recruitment-detail-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(192, 16, 84, 0.15);
+}
+
+.recruitment-detail-button .button-text {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 400;
+}
+
+.recruitment-detail-button .button-text strong {
+    font-weight: 700; /* Bold */
+}
+
+.recruitment-detail-button .button-arrow {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+/* Newsletter Detail Button - Same as Recruitment Button */
+.newsletter-detail-button {
+    /* 채용공고 바로가기 버튼과 동일한 스타일 */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 12px 32px;
+    background-color: #FFF8FA;
+    border: 1px solid var(--ci-point);
+    border-radius: 100px;
+    font-family: "Pretendard Variable", sans-serif;
+    font-size: 15px;
+    color: var(--ci-point);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.newsletter-detail-button:hover {
+    background-color: var(--white);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(192, 16, 84, 0.1);
+}
+
+.newsletter-detail-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(192, 16, 84, 0.15);
+}
+
+.newsletter-detail-button .button-text {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 400;
+}
+
+.newsletter-detail-button .button-text strong {
+    font-weight: 700; /* Bold */
+}
+
+.newsletter-detail-button .button-arrow {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+/* User Message Section */
+.user-message-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    animation: slideInRight 0.3s ease-out;
+}
+
+.user-message {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    max-width: 85%;
+}
+
+.user-time {
+    font-size: 12px;
+    color: var(--gray-3);
+    font-weight: 400;
+    margin-right: 4px;
+}
+
+.user-bubble {
+    /* Figma 디자인 기준 user-bubble 스타일 */
+    background-color: var(--ci-point);
+    color: var(--white);
+    padding: 10px 16px;
+    border-radius: 20px 20px 20px 20px;
+    font-family: "Pretendard Variable", sans-serif;
+    font-size: 15px;
+    font-weight: 600; /* SemiBold */
+    line-height: 1.5;
+    text-align: right;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    word-break: break-word;
+    white-space: nowrap;
+}
+
+/* Figma 디자인에는 꼬리가 없으므로 제거 */
+.user-bubble::before {
+    display: none;
+}
+
+.user-selected-text {
+    display: inline;
+}
+
+/* Hidden class */
+.hidden {
+    display: none !important;
+}
+
+/* Business Sub Items - 간격 삭제 */
+.business-sub-items {
+    margin: 0;
+    padding: 0;
+}
+
+.no-items-message {
+    text-align: center;
+    font-size: 14px;
+    color: var(--gray-3);
+    padding: 24px 16px;
+    font-style: italic;
+    background-color: var(--gray-6);
+    border-radius: var(--border-radius-md);
+    border: 1px dashed var(--gray-4);
+}
+
+/* Form Styles */
+.form-content {
+    background-color: var(--white);
+    padding: 28px 24px;
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--gray-5);
+    margin-top: 20px;
+    box-shadow: var(--shadow-md);
+    animation: slideInUp 0.4s ease-out;
+}
+
+.form-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy-txt);
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy-txt);
+    margin-bottom: 4px;
+}
+
+.form-input,
+.form-textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--gray-5);
+    border-radius: var(--border-radius-sm);
+    font-size: 15px;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    background-color: var(--white);
+    color: var(--navy-txt);
+    line-height: 1.4;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: var(--ci-point);
+    box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.1);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    color: var(--gray-3);
+    font-weight: 400;
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 120px;
+    font-family: inherit;
+}
+
+/* Checkbox Styles */
+.checkbox-section {
+    position: relative;
+    margin-top: 4px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+.form-checkbox {
+    display: none;
+}
+
+.checkmark {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--gray-4);
+    border-radius: 4px;
+    position: relative;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: all 0.2s ease;
+    background-color: var(--white);
+}
+
+.checkbox-label:hover .checkmark {
+    border-color: var(--ci-point);
+}
+
+.form-checkbox:checked + .checkmark {
+    background-color: var(--ci-point);
+    border-color: var(--ci-point);
+}
+
+.form-checkbox:checked + .checkmark::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 6px;
+    height: 10px;
+    border: solid var(--white);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.checkbox-text {
+    color: var(--gray-1);
+    flex: 1;
+}
+
+.privacy-link {
+    color: var(--ci-point);
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.privacy-link:hover {
+    color: var(--navy-txt);
+}
+
+/* Submit Button */
+.submit-button {
+    width: 100%;
+    padding: 16px 24px;
+    background-color: var(--ci-point);
+    color: var(--white);
+    border: none;
+    border-radius: var(--border-radius-sm);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 8px;
+    font-family: inherit;
+    box-shadow: var(--shadow-md);
+    line-height: 1.2;
+}
+
+.submit-button:hover {
+    background-color: #E85A87;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
+}
+
+.submit-button:active {
+    transform: translateY(0);
+}
+
+.submit-button:disabled {
+    background-color: var(--gray-4);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Newsletter Form Styles - Figma Design */
+.newsletter-form-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 0;
+    box-sizing: border-box;
+}
+
+.newsletter-input-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.newsletter-input-label {
+    font-family: 'Pretendard Variable', sans-serif;
+    font-weight: 600; /* SemiBold */
+    font-size: 14px;
+    color: #333333;
+    line-height: 1;
+}
+
+.newsletter-input {
+    width: 100%;
+    padding: 16px 20px;
+    background-color: #FFFFFF;
+    border: 2px solid #E7E7E7;
+    border-radius: 100px;
+    font-family: 'Pretendard Variable', sans-serif;
+    font-weight: 500; /* Medium */
+    font-size: 15px;
+    color: #333333;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.newsletter-input::placeholder {
+    color: #CCCCCC;
+}
+
+.newsletter-input:focus {
+    border-color: #898989; /* gray_2 */
+}
+
+.newsletter-checkbox-section {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.newsletter-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-family: 'Pretendard Variable', sans-serif;
+    font-weight: 500; /* Medium */
+    font-size: 14px;
+    color: #333333;
+    line-height: 1;
+}
+
+.newsletter-checkbox {
+    display: none;
+}
+
+.newsletter-checkmark {
+    width: 16px;
+    height: 16px;
+    background-color: #FFFFFF;
+    border: 1px solid #CCCCCC;
+    border-radius: 2px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.check-icon {
+    width: 10px;
+    height: 10px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.newsletter-checkbox:checked + .newsletter-checkmark {
+    background-color: var(--ci-point);
+    border-color: var(--ci-point);
+}
+
+.newsletter-checkbox:checked + .newsletter-checkmark .check-icon {
+    opacity: 1;
+}
+
+.newsletter-checkbox-text {
+    color: #333333;
+    font-size: 14px;
+}
+
+.newsletter-checkbox-text .privacy-link {
+    color: var(--ci-point);
+    text-decoration: underline;
+    text-decoration-skip-ink: none;
+    text-underline-position: from-font;
+}
+
+/* Newsletter Submit Button - Figma Design */
+.newsletter-submit-btn {
+    width: 100%;
+    background-color: #002967; /* CI Navy */
+    color: #FFFFFF;
+    border: none;
+    border-radius: 100px;
+    padding: 18px 0;
+    font-family: 'Pretendard Variable', sans-serif;
+    font-weight: 600; /* SemiBold */
+    font-size: 18px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 16px;
+    box-sizing: border-box;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.newsletter-submit-btn:hover {
+    background-color: var(--ci-point); /* #C01054 포인트 색상 */
+}
+
+.newsletter-submit-btn:active {
+    background-color: var(--ci-point);
+}
+
+.newsletter-submit-btn:focus {
+    outline: none;
+}
+
+.newsletter-submit-btn:disabled {
+    background-color: var(--gray-4);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Modal Styles */
+.modal-content {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--white);
+    border: 1px solid var(--gray-5);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-lg);
+    z-index: 1000;
+    max-height: 320px;
+    overflow-y: auto;
+    margin-top: 8px;
+    animation: slideDown 0.3s ease-out;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--gray-5);
+    background-color: var(--gray-6);
+}
+
+.modal-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--navy-txt);
+    margin: 0;
+    line-height: 1.3;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--gray-3);
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    background-color: var(--gray-5);
+    color: var(--gray-1);
+}
+
+.modal-body {
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--gray-1);
+}
+
+.modal-body p {
+    margin-bottom: 16px;
+}
+
+.modal-body p:last-child {
+    margin-bottom: 0;
+}
+
+.modal-body strong {
+    color: var(--navy-txt);
+    font-weight: 600;
+}
+
+/* Scrollbar */
+.scrollbar {
+    position: absolute;
+    right: 4px;
+    top: 0;
+    bottom: 0;
+    width: 8px;
+    background-color: transparent;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 200;
+}
+
+.scrollbar.visible {
+    opacity: 1;
+}
+
+.scrollbar-thumb {
+    position: absolute;
+    right: 1px;
+    width: 6px;
+    background-color: var(--gray-4);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 20px;
+}
+
+.scrollbar-thumb:hover {
+    background-color: var(--gray-3);
+    width: 8px;
+    right: 0;
+}
+
+/* Guidance Section - Figma Design */
+.guidance-section {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    animation: slideInUp 0.4s ease-out;
+    width: 100%;
+}
+
+.guidance-container {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+/* 프로필 섹션 */
+.guidance-profile-section {
+    display: grid;
+    grid-template-columns: max-content;
+    grid-template-rows: max-content;
+    justify-items: start;
+    position: relative;
+}
+
+.guidance-avatar {
+    background-color: #FFEEF4;
+    border-radius: 100px;
+    width: 51px;
+    height: 51px;
+    position: relative;
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.guidance-avatar-img {
+    position: absolute;
+    top: 7.84%;
+    bottom: -7.84%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: 50% 50%;
+}
+
+.guidance-profile-text {
+    grid-column: 1;
+    grid-row: 1;
+    margin-left: 58px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+}
+
+.guidance-time {
+    font-family: 'Pretendard Variable', sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    color: #898989; /* gray_2 */
+    line-height: normal;
+    margin-top: 18px;
+}
+
+.guidance-name {
+    font-family: 'Pretendard Variable', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    color: #6B6B6B; /* gray_1 */
+    line-height: normal;
+}
+
+/* 서비스 버튼 */
+.guidance-service-button {
+    background-color: #FFF8FA;
+    border: 1px solid #C01054;
+    border-radius: 100px;
+    padding: 12px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.guidance-service-button:hover {
+    background-color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(192, 16, 84, 0.1);
+}
+
+.guidance-service-text {
+    font-family: 'Pretendard Variable', sans-serif;
+    font-size: 15px;
+    color: #C01054;
+    line-height: 1;
+}
+
+.guidance-service-text .service-name {
+    font-weight: 700; /* Bold */
+}
+
+.guidance-service-text .service-action {
+    font-weight: 400; /* Regular */
+}
+
+.guidance-service-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.guidance-service-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 메시지 버블 */
+.guidance-message-bubble {
+    background-color: #F7F7F7; /* gray_6 */
+    border-radius: 20px 20px 20px 0;
+    padding: 10px 16px;
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.guidance-message-text {
+    font-family: 'Pretendard Variable', sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    color: #333333; /* gray_0 */
+    line-height: 1.5;
+}
+
+/* Inquiry Form - Figma Design */
+.inquiry-form-section {
+    animation: slideInUp 0.4s ease-out;
+    width: 100%;
+}
+
+.inquiry-form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 0;
+    box-sizing: border-box;
+}
+
+.inquiry-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+/* 입력 필드 */
+.inquiry-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.inquiry-form-label {
+    font-family: 'Pretendard Variable', sans-serif;
+    font-weight: 600; /* SemiBold */
+    font-size: 14px;
+    color: #333333; /* gray_0 */
+    line-height: 1;
+}
+
+.inquiry-form-input {
+    width: 100%;
+    padding: 16px 20px;
+    background-color: #FFFFFF;
+    border: 2px solid #E7E7E7;
+    border-radius: 100px;
+    font-family: 'Pretendard Variable', sans-serif;
+    font-weight: 500; /* Medium */
+    font-size: 15px;
+    color: #333333;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.inquiry-form-input::placeholder {
+    color: #CCCCCC; /* gray_4 */
+    font-weight: 500;
+}
+
+.inquiry-form-input:focus {
+    border-color: #898989; /* gray_2 */
+}
+
+/* 체크박스 섹션 */
+.inquiry-form-checkbox-section {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.inquiry-checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.inquiry-form-checkbox {
+    display: none;
+}
+
+.inquiry-checkmark {
+    width: 16px;
+    height: 16px;
+    background-color: #FFFFFF;
+    border: 1px solid #CCCCCC;
+    border-radius: 2px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.check-icon {
+    width: 10px;
+    height: 10px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.inquiry-form-checkbox:checked + .inquiry-checkmark {
+    background-color: var(--ci-point);
+    border-color: var(--ci-point);
+}
+
+.inquiry-form-checkbox:checked + .inquiry-checkmark .check-icon {
+    opacity: 1;
+}
+
+.inquiry-form-checkbox-label {
+    font-family: 'Pretendard Variable', sans-serif;
+    font-weight: 500; /* Medium */
+    font-size: 14px;
+    color: #333333;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.inquiry-form-privacy-link {
+    color: var(--ci-point);
+    text-decoration: underline;
+    text-decoration-skip-ink: none;
+    text-underline-position: from-font;
+    cursor: pointer;
+}
+
+/* Inquiry Submit Button - Same as Newsletter Button */
+.inquiry-submit-btn {
+    width: 100%;
+    background-color: #002967; /* CI Navy */
+    color: #FFFFFF;
+    border: none;
+    border-radius: 100px;
+    padding: 18px 0;
+    font-family: 'Pretendard Variable', sans-serif;
+    font-weight: 600; /* SemiBold */
+    font-size: 18px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 16px;
+    box-sizing: border-box;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.inquiry-submit-btn:hover {
+    background-color: var(--ci-point); /* #C01054 포인트 색상 */
+}
+
+.inquiry-submit-btn:active {
+    background-color: var(--ci-point);
+}
+
+.inquiry-submit-btn:focus {
+    outline: none;
+}
+
+.inquiry-submit-btn:disabled {
+    background-color: var(--gray-4);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Collection Buttons (컬렉션 버튼들) */
+/* .ai-collection-buttons,
+.network-collection-buttons,
+.dx-collection-buttons,
+.security-collection-buttons {
+    margin-left: 52px;
+    margin-top: 16px;
+} */
+
+/* 애니메이션 */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* 스크롤바 숨김 */
+.chat-scroll-area {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+.chat-scroll-area::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+}
+
+.modal-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+    background: var(--gray-6);
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+    background: var(--gray-4);
+    border-radius: 3px;
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover {
+    background: var(--gray-3);
+}
+
+/* 로딩 상태 */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+    position: relative;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--gray-5);
+    border-top: 2px solid var(--ci-point);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* 반응형 디자인 */
+@media (max-width: 480px) {
+    .chat-container {
+        max-width: 100%;
+        height: 100vh;
+        box-shadow: none;
+    }
+    
+    .chat-scroll-area {
+        padding: 0 16px 16px;
+    }
+    
+    .chat-header {
+        padding: 16px;
+    }
+    
+    .form-content {
+        padding: 20px 16px;
+        margin: 16px 0;
+    }
+    
+    .guidance-container,
+    .inquiry-form {
+        padding: 16px;
+    }
+    
+    .option-buttons {
+        margin-left: 40px;
+    }
+    
+    .guidance-section,
+    .inquiry-form-container,
+    .ai-collection-buttons,
+    .network-collection-buttons,
+    .dx-collection-buttons,
+    .security-collection-buttons {
+        margin-left: 40px;
+    }
+    
+    .ai-message {
+        margin-left: 40px;
+    }
+    
+    .recruitment-detail-button {
+        width: 100%;
+        max-width: 320px;
+        padding: 10px 24px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 360px) {
+    .chat-header-content h1 {
+        font-size: 20px;
+    }
+    
+    .option-button {
+        font-size: 14px;
+        padding: 8px 14px;
+        /* 모바일에서도 동일한 Figma 디자인 유지 */
+        border: 2px solid #E7E7E7;
+        color: #6B6B6B;
+    }
+    
+    .form-content {
+        padding: 16px 12px;
+    }
+    
+    .recruitment-detail-button {
+        width: 100%;
+        max-width: 280px;
+        padding: 8px 20px;
+        font-size: 13px;
+    }
+    
+    .recruitment-detail-button .button-arrow {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .user-bubble {
+        font-size: 14px;
+        padding: 8px 14px;
+        /* 모바일에서도 Figma 디자인 유지 */
+        font-weight: 600;
+        border-radius: 18px 18px 18px 18px;
+    }
+    
+    .message-content {
+        font-size: 14px;
+    }
+}
+
+/* 고대비 모드 지원 */
+@media (prefers-contrast: high) {
+    :root {
+        --gray-1: #000000;
+        --gray-3: #555555;
+        --gray-5: #CCCCCC;
+        --ci-point: #E91E63;
+    }
+}
+
+/* 다크모드 지원 준비 */
+@media (prefers-color-scheme: dark) {
+    /* 필요시 다크모드 변수 추가 */
+}
+
+/* 프린트 스타일 */
+@media print {
+    .chat-container {
+        box-shadow: none;
+        max-width: 100%;
+    }
+    
+    .scrollbar,
+    .back-button {
+        display: none;
+    }
+}
+
+/* 포커스 가시성 향상 */
+.option-button:focus {
+    /* 포커스 상태는 선택된 상태와 동일하게 */
+    border-color: var(--ci-point);
+    color: var(--ci-point);
+    background-color: var(--white);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(192, 16, 84, 0.1);
+}
+
+.submit-button:focus,
+.form-input:focus,
+.form-textarea:focus,
+.back-button:focus {
+    outline: 2px solid var(--ci-point);
+    outline-offset: 2px;
+}
+
+/* 터치 디바이스 최적화 */
+@media (hover: none) and (pointer: coarse) {
+    .option-button,
+    .submit-button,
+    .back-button {
+        min-height: 44px;
+        touch-action: manipulation;
+    }
+    
+    /* 터치 디바이스에서는 hover 효과 제거 */
+    .option-button:hover {
+        border-color: #E7E7E7;
+        color: #6B6B6B;
+        background-color: var(--white);
+        transform: none;
+        box-shadow: none;
+    }
+    
+    /* 터치 시에만 활성화 효과 적용 */
+    .option-button:active {
+        border-color: var(--ci-point);
+        color: var(--ci-point);
+        transform: scale(0.98);
+        transition: transform 0.1s ease;
+    }
+    
+    .recruitment-detail-button:hover {
+        background-color: #FFF8FA;
+        transform: none;
+        box-shadow: none;
+    }
+    
+    .recruitment-detail-button:active {
+        background-color: var(--white);
+        transform: scale(0.98);
+        transition: transform 0.1s ease;
+    }
+    
+    .submit-button:hover,
+    .back-button:hover {
+        transform: none;
+    }
+}
+
+/* Figma 디자인 맞춤 스크롤바 */
+.custom-scrollbar {
+    position: absolute;
+    right: 7px;
+    top: 87px;
+    width: 4px;
+    height: 480px;
+    background-color: var(--gray-5);
+    border-radius: 100px;
+    z-index: 1000;
+}
+
+/* 채팅 스크롤 영역 스크롤바 재정의 */
+.chat-scroll-area::-webkit-scrollbar {
+    display: none;
+}
+
+.chat-scroll-area {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}

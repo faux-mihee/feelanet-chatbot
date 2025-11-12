@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>타임스탬프 테스트</title>
+</head>
+<body>
+    <h1>타임스탬프 테스트</h1>
+    <div>
+        <p>채팅 날짜: <span id="chatDate">2025.11.06</span></p>
+        <p>AI 시간 1: <span class="ai-time">1:35 PM</span></p>
+        <p>AI 시간 2: <span class="ai-time">1:37 PM</span></p>
+    </div>
+
+    <script>
+        // 시간/날짜 유틸리티 함수들
+        function getCurrentDate() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            return `${year}.${month}.${day}`;
+        }
+
+        function getCurrentTime() {
+            const now = new Date();
+            const hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            const displayHours = hours % 12 || 12;
+            return `${displayHours}:${minutes} ${ampm}`;
+        }
+
+        function updateAllTimestamps() {
+            console.log('🕒 updateAllTimestamps 함수 실행 시작');
+            const currentDate = getCurrentDate();
+            const currentTime = getCurrentTime();
+            
+            console.log('현재 날짜:', currentDate);
+            console.log('현재 시간:', currentTime);
+            
+            // 채팅 헤더의 날짜 업데이트
+            const chatDateElement = document.getElementById('chatDate');
+            console.log('chatDate 요소:', chatDateElement);
+            if (chatDateElement) {
+                chatDateElement.textContent = currentDate;
+                console.log('✅ chatDate 업데이트 완료:', currentDate);
+            } else {
+                console.log('❌ chatDate 요소를 찾을 수 없습니다');
+            }
+            
+            // 모든 AI 시간 요소 업데이트
+            const aiTimeElements = document.querySelectorAll('.ai-time');
+            console.log('ai-time 요소들:', aiTimeElements);
+            console.log('ai-time 요소 개수:', aiTimeElements.length);
+            
+            aiTimeElements.forEach((element, index) => {
+                element.textContent = currentTime;
+                console.log(`✅ ai-time[${index}] 업데이트 완료:`, currentTime);
+            });
+        }
+
+        // DOM 로드 완료 후 실행
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 DOM 로드 완료, 타임스탬프 업데이트 시작');
+            updateAllTimestamps();
+        });
+    </script>
+</body>
+</html>
